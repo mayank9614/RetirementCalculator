@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Retirement Calculator API</title>
+    <style>
+        body {
+            font-family: 'Arial', sans-serif;
+            line-height: 1.6;
+            color: #333;
+            max-width: 800px;
+            margin: 0 auto;
+            padding: 20px;
+        }
+        h1 {
+            color: #1e40af;
+            border-bottom: 2px solid #e5e7eb;
+            padding-bottom: 10px;
+        }
+        h2 {
+            color: #1e3a8a;
+            margin-top: 30px;
+        }
+        pre {
+            background-color: #f3f4f6;
+            padding: 15px;
+            border-radius: 5px;
+            overflow-x: auto;
+        }
+        code {
+            font-family: 'Courier New', monospace;
+        }
+        .endpoint {
+            background-color: #dbeafe;
+            padding: 10px;
+            border-radius: 5px;
+            margin-bottom: 20px;
+        }
+        .method {
+            font-weight: bold;
+            color: #1e40af;
+        }
+    </style>
+</head>
+<body>
+    <h1>My Retirement Lifeline - India Edition API</h1>
+    <p>This API provides retirement corpus calculation services for the My Retirement Lifeline - India Edition application.</p>
+    
+    <h2>API Endpoints</h2>
+    
+    <div class="endpoint">
+        <h3><span class="method">POST</span> /api/calculate</h3>
+        <p>Calculate the retirement corpus needed based on user inputs.</p>
+        
+        <h4>Request Body:</h4>
+        <pre><code>{
+  "years_to_retire": 20,
+  "current_monthly_income": 100000,
+  "total_emi_money": 30000
+}</code></pre>
+        
+        <h4>Response:</h4>
+        <pre><code>{
+  "total_corpus_needed": 50000000,
+  "projected_monthly_expenses": 320714,
+  "total_monthly_emis": 30000,
+  "life_expectancy": 80,
+  "inflation_assumption": 6,
+  "post_retirement_return": 7,
+  "pre_retirement_return": 10,
+  "retirement_age": 55,
+  "retirement_duration": 25
+}</code></pre>
+    </div>
+    
+    <h2>Default Assumptions</h2>
+    <ul>
+        <li>Inflation Rate (Expenses): 6% per annum</li>
+        <li>Post-Retirement Investment Return (After-tax): 7% per annum</li>
+        <li>Pre-Retirement Investment Return (After-tax): 10% per annum</li>
+        <li>Life Expectancy: 80 years</li>
+        <li>Current Age (Internal): 35 years (used to calculate retirement duration)</li>
+    </ul>
+    
+    <h2>Calculation Formula</h2>
+    <p>The API uses the following formula to calculate the retirement corpus needed:</p>
+    <pre><code>1. retirement_age = current_age + years_to_retire
+2. retirement_duration = life_expectancy - retirement_age
+3. projected_monthly_expenses = current_monthly_income * (1 + inflation_rate_expenses)^years_to_retire
+4. annual_emis = total_emi_money * 12
+5. total_annual_expenses = (projected_monthly_expenses * 12) + annual_emis
+6. real_rate_of_return = ((1 + post_retirement_return) / (1 + inflation_rate_expenses)) - 1
+7. corpus_needed = (total_annual_expenses / real_rate_of_return) * [1 - (1 / (1 + real_rate_of_return)^retirement_duration)]</code></pre>
+    
+    <p><em>Note: If the real rate of return is very close to zero or negative, the corpus needed is calculated as: total_annual_expenses * retirement_duration</em></p>
+</body>
+</html>
+
