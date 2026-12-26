@@ -15,6 +15,23 @@ const ResultsPage = ({ results, onAdjustAssumptions }) => {
     return <div>Loading results...</div>;
   }
 
+  // No retirement years left to fund: there is a message but no breakdown.
+  if (results.message) {
+    return (
+      <div className="page-container">
+        <div className="page-header">
+          <h1 className="page-title">Your Retirement Lifeline Blueprint</h1>
+          <p className="page-subtitle">{results.message}</p>
+        </div>
+        <div className="button-container mt-8">
+          <button className="button button-outline" onClick={onAdjustAssumptions}>
+            Adjust Assumptions
+          </button>
+        </div>
+      </div>
+    );
+  }
+
   return (
     <div className="page-container">
       <div className="page-header">

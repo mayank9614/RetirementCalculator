@@ -1,6 +1,6 @@
 import React from 'react';
 
-const FinancialSnapshot = ({ formData, onInputChange, onCalculate, onPrevious, loading }) => {
+const FinancialSnapshot = ({ formData, onInputChange, onCalculate, onPrevious }) => {
   const handleSubmit = (e) => {
     e.preventDefault();
     if (formData.currentMonthlyIncome && formData.totalEmiMoney !== '') {
@@ -59,12 +59,11 @@ const FinancialSnapshot = ({ formData, onInputChange, onCalculate, onPrevious, l
             type="button" 
             className="button button-outline"
             onClick={onPrevious}
-            disabled={loading}
           >
             Previous
           </button>
-          <button type="submit" className="button button-secondary" disabled={loading}>
-            {loading ? <span className="loading-spinner" style={{width: 24, height: 24, borderWidth: 4, margin: 0}}></span> : 'Calculate My Retirement Corpus'}
+          <button type="submit" className="button button-secondary">
+            Calculate My Retirement Corpus
           </button>
         </div>
       </form>
