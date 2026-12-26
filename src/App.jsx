@@ -6,7 +6,7 @@ import ResultsPage from './components/ResultsPage';
 import { calculateRetirementCorpus } from './lib/calculator';
 
 const descriptionText = `
-This calculator estimates the retirement corpus you need based on your current income, EMIs, and years to retirement. It assumes:
+This calculator estimates the retirement corpus you need based on your current age, income, EMIs, and years to retirement. It assumes:
 
 - Your monthly expenses will be covered post-retirement
 - Inflation and investment returns are factored in
@@ -17,6 +17,7 @@ Fill in your details and click 'Calculate' to see your personalized retirement p
 function App() {
   const [currentStep, setCurrentStep] = useState(1);
   const [formData, setFormData] = useState({
+    currentAge: '',
     yearsToRetirement: '',
     currentMonthlyIncome: '',
     totalEmiMoney: ''
@@ -40,6 +41,7 @@ function App() {
 
   const handleCalculate = () => {
     setResults(calculateRetirementCorpus({
+      currentAge: Number(formData.currentAge),
       yearsToRetire: Number(formData.yearsToRetirement),
       currentMonthlyIncome: Number(formData.currentMonthlyIncome),
       totalEmiMoney: Number(formData.totalEmiMoney)

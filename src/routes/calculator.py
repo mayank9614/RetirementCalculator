@@ -9,6 +9,7 @@ def calculate_retirement_corpus():
     
     Expected JSON payload:
     {
+        "current_age": int,
         "years_to_retire": int,
         "current_monthly_income": int,
         "total_emi_money": int
@@ -18,12 +19,14 @@ def calculate_retirement_corpus():
         data = request.get_json()
         
         # Extract required parameters
+        current_age = data.get('current_age')
         years_to_retire = data.get('years_to_retire')
         current_monthly_income = data.get('current_monthly_income')
         total_emi_money = data.get('total_emi_money')
         
         # Validate inputs
-        if not all([isinstance(years_to_retire, int), 
+        if not all([isinstance(current_age, int),
+                   isinstance(years_to_retire, int), 
                    isinstance(current_monthly_income, (int, float)), 
                    isinstance(total_emi_money, (int, float))]):
             return jsonify({
@@ -34,10 +37,9 @@ def calculate_retirement_corpus():
         inflation_rate_expenses = 0.06  # 6% inflation for expenses
         post_retirement_return = 0.07   # 7% post-retirement investment return
         life_expectancy = 80            # Life expectancy
-        current_age_for_calc = 35       # Internal assumption to derive retirement duration
         
         # Calculate retirement age
-        retirement_age = current_age_for_calc + years_to_retire
+        retirement_age = current_age + years_to_retire
         
         # Calculate retirement duration
         retirement_duration = life_expectancy - retirement_age

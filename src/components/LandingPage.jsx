@@ -3,7 +3,7 @@ import React from 'react';
 const LandingPage = ({ formData, onInputChange, onNext }) => {
   const handleSubmit = (e) => {
     e.preventDefault();
-    if (formData.yearsToRetirement) {
+    if (formData.currentAge && formData.yearsToRetirement) {
       onNext();
     }
   };
@@ -16,6 +16,25 @@ const LandingPage = ({ formData, onInputChange, onNext }) => {
       </div>
       
       <form onSubmit={handleSubmit}>
+        <div className="form-group">
+          <label htmlFor="currentAge" className="form-label">
+            How old are you today?
+          </label>
+          <div className="flex items-center">
+            <input
+              type="number"
+              id="currentAge"
+              className="form-input"
+              value={formData.currentAge}
+              onChange={(e) => onInputChange('currentAge', e.target.value)}
+              min="18"
+              max="79"
+              required
+            />
+            <span className="ml-2">Years</span>
+          </div>
+        </div>
+
         <div className="form-group">
           <label htmlFor="yearsToRetirement" className="form-label">
             In how many years would you like to retire from today?

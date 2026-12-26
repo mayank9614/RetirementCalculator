@@ -12,19 +12,21 @@ sys.path.insert(0, str(ROOT))
 from flask import Flask  # noqa: E402
 from src.routes.calculator import calculator_bp  # noqa: E402
 
-YEARS = [0, 1, 2, 5, 10, 17, 25, 30, 44, 45, 50]
-INCOMES = [1000, 45678, 100000, 1234567]
-EMIS = [0, 1, 15999, 250000]
-EXTRA = [(0, 1000.5, 0), (0, 1001.5, 0), (12, 98765.43, 1234.56)]
+AGES = [18, 27, 35, 52, 79]
+YEARS = [0, 1, 5, 17, 28, 45, 50]
+INCOMES = [1000, 45678, 1234567]
+EMIS = [0, 15999, 250000]
+EXTRA = [(35, 0, 1000.5, 0), (35, 0, 1001.5, 0), (41, 12, 98765.43, 1234.56)]
 
 app = Flask(__name__)
 app.register_blueprint(calculator_bp)
 client = app.test_client()
 
-inputs = [(y, i, e) for y in YEARS for i in INCOMES for e in EMIS] + EXTRA
+inputs = [(a, y, i, e) for a in AGES for y in YEARS for i in INCOMES for e in EMIS] + EXTRA
 cases = []
-for years, income, emi in inputs:
+for age, years, income, emi in inputs:
     payload = {
+        "current_age": age,
         "years_to_retire": years,
         "current_monthly_income": income,
         "total_emi_money": emi,
